@@ -1,9 +1,9 @@
-name: Deploy to GitHub Pages
+name: Deploy static site to GitHub Pages
 
 on:
   push:
     branches:
-      - main  # se ejecuta cuando hagas push a la rama principal
+      - main
 
 permissions:
   contents: write
@@ -18,19 +18,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Si tu proyecto usa npm para construir el sitio (por ejemplo React o Vue)
-      # Puedes borrar estas 2 líneas si solo tienes HTML/CSS/JS puro
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build project
-        run: npm run build
-
-      # Sube el contenido del sitio listo para publicar
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist  # cambia "dist" por la carpeta que contiene tu index.html
+          path: .  # publica todo tu repo (donde está el index.html)
 
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
+
